@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="6dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentStart="true"
+        android:layout_toStartOf="@+id/tvChildTotal"
+        android:layout_marginEnd="12dp">
+
+        <TextView
+            android:id="@+id/tvChildName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tên sản phẩm"
+            android:textSize="14sp"
+            android:textColor="#2E4A3E"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvChildDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đơn giá: 0đ  ×  Số lượng: 0"
+            android:textSize="12sp"
+            android:textColor="#8A9A90"
+            android:layout_marginTop="1dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvChildTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:text="0đ"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#1B3A2B"/>
+</RelativeLayout>

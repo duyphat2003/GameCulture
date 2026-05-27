@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/menu_houses"
+        android:icon="@drawable/ic_home"
+        android:title="Houses" />
+
+    <item
+        android:id="@+id/menu_inventory"
+        android:icon="@drawable/ic_inventory"
+        android:title="Inventory" />
+
+    <item
+        android:id="@+id/menu_purchase"
+        android:icon="@drawable/ic_purchase"
+        android:title="Purchase" />
+
+</menu>

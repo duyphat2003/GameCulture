@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#2D5A43</color>
+    <color name="brand_primary_light">#437A5D</color>
+    <color name="brand_accent">#8FBC94</color>
+    <color name="nature_bg">#F4F7F5</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_title">#1A2E22</color>
+    <color name="text_body">#4A5750</color>
+    <color name="text_muted">#8A9A92</color>
+    <color name="color_danger">#E57373</color>
+    <color name="color_success">#81C784</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
