@@ -23,9 +23,6 @@ import com.example.homestock.models.ItemEntity
 import com.example.homestock.models.ItemWithHouse
 import com.example.homestock.models.ProductRequest
 import com.example.homestock.viewmodels.InventoryViewModel
-import com.google.android.material.shape.CornerFamily
-import com.google.android.material.shape.MaterialShapeDrawable
-import com.google.android.material.shape.ShapeAppearanceModel
 import kotlinx.coroutines.launch
 
 class InventoryFragment : Fragment(), SearchableFragment {

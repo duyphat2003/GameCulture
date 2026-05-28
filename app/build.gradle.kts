@@ -1,6 +1,3 @@
-import java.util.Properties
-import java.io.FileInputStream
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -23,15 +20,6 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        val properties = Properties()
-        val localPropertiesFile = rootProject.file("local.properties")
-        if (localPropertiesFile.exists()) {
-            properties.load(FileInputStream(localPropertiesFile))
-        }
-        val apiKey = properties.getProperty("GEMINI_API_KEY") ?: ""
-
-        buildConfigField("String", "apiKey", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -50,7 +38,6 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
-        buildConfig = true // Đảm bảo tính năng này đang bật
     }
 }
 
@@ -69,6 +56,7 @@ dependencies {
     implementation(libs.androidx.fragment)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.generativeai)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -124,8 +112,11 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
 
-
+// Thư viện Google AI
     implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
+    // Hỗ trợ Coroutines và Lifecycle
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
     implementation("com.airbnb.android:lottie:6.4.0")
 }

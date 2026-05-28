@@ -9,17 +9,13 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
-import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
-import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
-import com.airbnb.lottie.LottieAnimationView
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import kotlin.div
 
 class MainActivity : AppCompatActivity() {
 
@@ -33,7 +29,7 @@ class MainActivity : AppCompatActivity() {
     private fun updateBubblePosition(nav: BottomNavigationView, bubble: View, trail: View, targetId: Int) {
         val targetView = nav.findViewById<View>(targetId) ?: return
 
-// 2. Tìm ImageView (thực sự chứa hình ảnh icon) bên trong item đó
+        // 2. Tìm ImageView (thực sự chứa hình ảnh icon) bên trong item đó
         val iconView = targetView.findViewById<View>(com.google.android.material.R.id.navigation_bar_item_icon_view)
 
         // 3. Tính toán vị trí dựa trên iconView
@@ -71,14 +67,28 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        val lottieGemini = findViewById<LottieAnimationView>(R.id.lottieGemini)
+
+        val lottieGemini = findViewById<com.airbnb.lottie.LottieAnimationView>(R.id.lottieGemini)
 
         lottieGemini.setOnClickListener {
-            val chatFragment = GeminiChatFragment()
-            // Gán style đã tạo
-            chatFragment.setStyle(DialogFragment.STYLE_NORMAL, R.style.CustomBottomSheetDialog)
-            chatFragment.show(supportFragmentManager, "GeminiChatDialog")
+            // 1. Tạo instance của AiChatFragment
+            val chatFragment = AiChatFragment()
+
+            // 2. Chuyển đổi fragment
+            supportFragmentManager
+                .beginTransaction()
+                .setCustomAnimations(
+                    R.anim.fragment_fade_enter,
+                    R.anim.fragment_fade_exit
+                )
+                .replace(R.id.fragmentContainer, chatFragment) // fragmentContainer là ID container trong activity_main_3.xml
+                .commit()
+
+            // 3. (Tùy chọn) Cập nhật lại state của BottomNavigationView nếu cần
+            // Ví dụ: bỏ chọn các menu cũ hoặc chọn một menu trống
+            currentMenuId = -1
         }
+
         // ── 1. Views ──────────────────────────────────────────────────
         val bottomNav    = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         val bubbleIndicator = findViewById<View>(R.id.bubbleIndicator)

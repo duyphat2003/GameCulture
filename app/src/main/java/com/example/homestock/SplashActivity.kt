@@ -3,17 +3,13 @@ package com.example.homestock
 
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
-import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
-import android.view.animation.AnimationUtils
 import android.view.animation.LinearInterpolator
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import com.example.homestock.MainActivity
 import com.example.homestock.R
 import java.util.Random
 
