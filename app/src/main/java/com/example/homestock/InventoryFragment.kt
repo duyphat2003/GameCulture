@@ -2,6 +2,8 @@ package com.example.homestock
 
 import android.app.AlertDialog
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,6 +21,7 @@ import com.example.homestock.databinding.FragmentInventoryBinding
 import com.example.homestock.models.HouseEntity
 import com.example.homestock.models.ItemEntity
 import com.example.homestock.models.ItemWithHouse
+import com.example.homestock.models.ProductRequest
 import com.example.homestock.viewmodels.InventoryViewModel
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.MaterialShapeDrawable
@@ -98,9 +101,46 @@ class InventoryFragment : Fragment(), SearchableFragment {
             Toast.makeText(requireContext(), "Vui lòng thêm ngôi nhà trước khi quản lý vật dụng!", Toast.LENGTH_LONG).show()
             return
         }
-
         // Khởi tạo binding cho dialog từ file dialog_item_form.xml
         val dialogBinding = DialogItemFormBinding.inflate(layoutInflater)
+
+        dialogBinding.etItemName.addTextChangedListener(object : TextWatcher {
+            private var searchJob: kotlinx.coroutines.Job? = null
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(s: Editable?) {
+                val query = s.toString().trim()
+                if (query.length < 2) return // Chỉ tìm kiếm khi gõ từ 2 ký tự trở lên
+
+                // Hủy job cũ (nếu có) để tránh gọi API quá nhiều lần khi người dùng đang gõ liên tục
+                searchJob?.cancel()
+
+                searchJob = viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        // Delay nhẹ 300ms để đợi người dùng ngừng gõ
+                        kotlinx.coroutines.delay(300)
+
+                        val response = RetrofitClient.instance.getProductsByTitle(query)
+                        if (response.isSuccessful) {
+                            val list = response.body() ?: emptyList()
+                            val titles = list.map { it.title }
+
+                            // Cập nhật adapter cho AutoCompleteTextView
+                            val adapter = ArrayAdapter(requireContext(),
+                                android.R.layout.simple_dropdown_item_1line, titles)
+                            dialogBinding.etItemName.setAdapter(adapter)
+                            adapter.notifyDataSetChanged()
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+        })
+
+
         val builder = AlertDialog.Builder(requireContext())
         builder.setView(dialogBinding.root)
         val alertDialog = builder.create()
@@ -154,6 +194,15 @@ class InventoryFragment : Fragment(), SearchableFragment {
 
             // Gọi ViewModel để xử lý logic dữ liệu
             if (itemWithHouse == null) {
+                // Place to post insert api
+                val request = ProductRequest(title = name)
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        RetrofitClient.instance.createProduct(request)
+                    } catch (e: Exception) {
+                        Toast.makeText(context, "Lỗi: ${e.message}", Toast.LENGTH_SHORT).show()
+                    }
+                }
                 viewModel.insertItem(name, usedStr.toInt(), stockStr.toInt(), category, selectedHouse.id)
             } else {
                 viewModel.updateItem(itemWithHouse.item.id, name, usedStr.toInt(), stockStr.toInt(), category, selectedHouse.id)

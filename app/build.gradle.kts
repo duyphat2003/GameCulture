@@ -1,3 +1,6 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -20,6 +23,15 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val properties = Properties()
+        val localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.exists()) {
+            properties.load(FileInputStream(localPropertiesFile))
+        }
+        val apiKey = properties.getProperty("GEMINI_API_KEY") ?: ""
+
+        buildConfigField("String", "apiKey", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -38,6 +50,7 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = true // Đảm bảo tính năng này đang bật
     }
 }
 
@@ -101,4 +114,18 @@ dependencies {
 
     implementation("com.google.android.material:material:1.12.0")
 // Hoặc bản bạn đang dùng
+
+
+    // 1. Retrofit (Thư viện gọi API chính)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+// 2. Gson Converter (Chuyển đổi JSON từ API sang Data Class)
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+// 3. Coroutines (Hỗ trợ gọi API bất đồng bộ, không treo giao diện)
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
+
+
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
+
+    implementation("com.airbnb.android:lottie:6.4.0")
 }

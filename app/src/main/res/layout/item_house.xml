@@ -100,11 +100,11 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📋 Ghi chú khu vực:"
-                android:textStyle="bold"
-                android:textSize="13sp"
+                android:layout_marginBottom="8dp"
+                android:text="📋 Ghi chú:"
                 android:textColor="@color/brand_primary_light"
-                android:layout_marginBottom="8dp"/>
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvNotes"
