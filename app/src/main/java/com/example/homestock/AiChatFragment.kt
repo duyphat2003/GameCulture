@@ -1,5 +1,5 @@
 package com.example.homestock
-
+import com.example.homestock.BuildConfig
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -22,7 +22,7 @@ class AiChatFragment : Fragment(R.layout.fragment_ai_chat) {
     // 1. Khởi tạo model (Nên lấy API key từ BuildConfig để bảo mật)
     private val generativeModel = GenerativeModel(
         modelName = "gemini-2.5-flash",
-        apiKey = "AIzaSyAAuN9HabWeNxilIk3GuJwIsAaf6R6hHKg" // Hãy thay bằng biến môi trường sau
+        apiKey = BuildConfig.GEMINI_API_KEY // Hãy thay bằng biến môi trường sau
     )
 
     // 2. Sử dụng startChat() để Gemini nhớ được nội dung các câu chat trước
