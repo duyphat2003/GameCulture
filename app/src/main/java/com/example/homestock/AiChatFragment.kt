@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.homestock.adapter.ChatAdapter
 import com.example.homestock.models.ChatMessage
 import com.google.ai.client.generativeai.GenerativeModel
-import com.google.ai.client.generativeai.type.content
 import kotlinx.coroutines.launch
 
 class AiChatFragment : Fragment(R.layout.fragment_ai_chat) {
@@ -20,8 +19,8 @@ class AiChatFragment : Fragment(R.layout.fragment_ai_chat) {
 
     // 1. Khởi tạo model (Nên lấy API key từ BuildConfig để bảo mật)
     private val generativeModel = GenerativeModel(
-        modelName = "gemini-1.5-flash",
-        apiKey = "AIzaSyCUA0lEDV2wZa5_zaAfu7RLNa-jpAWSNkg" // Hãy thay bằng biến môi trường sau
+        modelName = "gemini-2.5-flash",
+        apiKey = "AIzaSyBQZZlBx2sh876TRfTiuzENq95SOx-DryQ" // Hãy thay bằng biến môi trường sau
     )
 
     // 2. Sử dụng startChat() để Gemini nhớ được nội dung các câu chat trước
