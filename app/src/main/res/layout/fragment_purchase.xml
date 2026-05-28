@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="#F4EFEA">
 
-    <RelativeLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingHorizontal="20dp"
@@ -14,9 +14,15 @@
         android:paddingBottom="16dp">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:id="@+id/headerTextContainer"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginEnd="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnCreatePurchase">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -39,14 +45,16 @@
             android:id="@+id/btnCreatePurchase"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerInParent="true"
             android:text="+ Tạo Hóa Đơn"
             android:textColor="@android:color/white"
             android:textSize="12sp"
             app:backgroundTint="#1B3A2B"
-            app:cornerRadius="20dp" />
-    </RelativeLayout>
+            app:cornerRadius="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <FrameLayout
         android:layout_width="match_parent"

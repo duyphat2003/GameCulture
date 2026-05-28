@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.homestock.dao.ChatDao
 import com.example.homestock.dao.HouseDao
 import com.example.homestock.dao.InventoryDao
 import com.example.homestock.dao.PaymentDao
@@ -15,14 +16,16 @@ import com.example.homestock.models.*
         NoteEntity::class,
         ItemEntity::class,
         PaymentEntity::class,
-        ItemPaidEntity::class
+        ItemPaidEntity::class,
+        ChatMessage::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     // Trả về các Dao riêng biệt
     abstract fun houseDao(): HouseDao
+    abstract fun chatDao(): ChatDao
     abstract fun inventoryDao(): InventoryDao
     abstract fun paymentDao(): PaymentDao
 

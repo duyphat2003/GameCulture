@@ -35,7 +35,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="Tên vật dụng *"
-                app:boxStrokeColor="@color/brand_primary"
+                app:boxStrokeColor="@color/text_muted"
+                app:boxStrokeErrorColor="@color/color_danger"
+                app:boxBackgroundColor="#F9F9F9"
+                app:boxBackgroundMode="outline"
+                android:textColorHint="@color/text_muted"
+                app:boxStrokeWidth="1dp"
                 app:hintTextColor="@color/brand_primary">
 
                 <AutoCompleteTextView
@@ -45,6 +50,7 @@
                     android:inputType="text"
                     android:maxLines="1"
                     android:paddingStart="15dp"
+                    android:textColor="@color/text_title"
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -52,6 +58,13 @@
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:boxStrokeColor="@color/text_muted"
+                app:boxStrokeErrorColor="@color/color_danger"
+                app:boxBackgroundColor="#F9F9F9"
+                app:boxBackgroundMode="outline"
+                android:textColorHint="@color/text_muted"
+                app:boxStrokeWidth="1dp"
+                app:hintTextColor="@color/brand_primary"
                 android:layout_marginBottom="16dp"
                 android:hint="Số lượng đang dùng">
 
@@ -60,13 +73,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="number"
-                    android:textColor="@color/text_body"/>
+                    android:textColor="@color/text_title"
+                    android:textSize="16sp"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:boxStrokeColor="@color/text_muted"
+                app:boxStrokeErrorColor="@color/color_danger"
+                app:boxBackgroundColor="#F9F9F9"
+                app:boxBackgroundMode="outline"
+                android:textColorHint="@color/text_muted"
+                app:boxStrokeWidth="1dp"
+                app:hintTextColor="@color/brand_primary"
                 android:layout_marginBottom="16dp"
                 android:hint="Số lượng trong kho">
 
@@ -75,7 +96,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="number"
-                    android:textColor="@color/text_body"/>
+                    android:textColor="@color/text_title"
+                    android:textSize="16sp"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -85,12 +107,13 @@
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_body"
+
                 android:layout_marginBottom="6dp"/>
 
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:background="@drawable/bg_spinner_modern"
+                android:background="@drawable/bg_spinner_container"
                 android:layout_marginBottom="16dp"
                 android:paddingHorizontal="12dp">
                 <Spinner
@@ -112,7 +135,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:background="@drawable/bg_spinner_modern"
+                android:background="@drawable/bg_spinner_container"
                 android:layout_marginBottom="24dp"
                 android:paddingHorizontal="12dp">
                 <Spinner

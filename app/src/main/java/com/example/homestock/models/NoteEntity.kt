@@ -3,6 +3,7 @@ package com.example.homestock.models
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
+import androidx.room.Index
 
 @Entity(
     tableName = "notes",
@@ -13,7 +14,8 @@ import androidx.room.PrimaryKey
             childColumns = ["idHouse"],
             onDelete = ForeignKey.CASCADE
         )
-    ]
+    ],
+    indices = [Index(value = ["idHouse"])]
 )
 data class NoteEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,

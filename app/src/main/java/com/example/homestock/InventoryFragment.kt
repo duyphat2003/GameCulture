@@ -1,6 +1,7 @@
 package com.example.homestock
 
 import android.app.AlertDialog
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -146,11 +147,46 @@ class InventoryFragment : Fragment(), SearchableFragment {
         alertDialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         // Cấu hình Adapter cho các Spinner
-        val categoryAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, categories)
+//        val categoryAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, categories)
+
+        val categoryAdapter = object : ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_dropdown_item, categories) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent)
+                (view as? android.widget.TextView)?.setTextColor(Color.parseColor("#1A2E22")) // Màu chữ đậm
+                return view
+            }
+
+            override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getDropDownView(position, convertView, parent)
+                (view as? android.widget.TextView)?.apply {
+                    setBackgroundColor(Color.WHITE)
+                    setTextColor(Color.parseColor("#1A2E22")) // Màu chữ đậm khi sổ xuống
+                    setPadding(24, 24, 24, 24) // Tăng khoảng cách cho dễ nhấn
+                }
+                return view
+            }
+        }
         dialogBinding.spinnerCategory.adapter = categoryAdapter
 
         val houseNames = houseList.map { it.name }
-        val houseAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, houseNames)
+//        val houseAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, houseNames)
+        val houseAdapter = object : ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_dropdown_item, houseNames) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent)
+                (view as? android.widget.TextView)?.setTextColor(Color.parseColor("#1A2E22")) // Màu chữ đậm
+                return view
+            }
+
+            override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getDropDownView(position, convertView, parent)
+                (view as? android.widget.TextView)?.apply {
+                    setBackgroundColor(Color.WHITE)
+                    setTextColor(Color.parseColor("#1A2E22")) // Màu chữ đậm khi sổ xuống
+                    setPadding(24, 24, 24, 24) // Tăng khoảng cách cho dễ nhấn
+                }
+                return view
+            }
+        }
         dialogBinding.spinnerHouse.adapter = houseAdapter
 
         // Thiết lập dữ liệu nếu là chế độ Cập Nhật

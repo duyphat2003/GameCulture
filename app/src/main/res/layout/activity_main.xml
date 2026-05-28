@@ -93,7 +93,9 @@
                     android:background="@drawable/search_bar_bg"
                     app:iconifiedByDefault="false"
                     app:queryHint="Tìm kiếm..."
-                    app:queryBackground="@android:color/transparent"
+                    app:queryBackground="@null"
+                    android:padding="12dp"
+                    app:theme="@style/SearchViewTheme"
                     app:searchIcon="@drawable/ic_search" />
             </androidx.cardview.widget.CardView>
 
@@ -124,14 +126,16 @@
             android:layout_margin="16dp">
             <View
                 android:id="@+id/bubbleTrail"
-                android:layout_width="40dp"
+                android:layout_width="100dp"
                 android:layout_height="20dp"
-                android:alpha="0"
+                android:alpha="0.3"
                 android:background="@drawable/bubble_trail" />
             <View
                 android:id="@+id/bubbleIndicator"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
+                android:elevation="4dp"
+                android:alpha="0.7"
                 android:background="@drawable/bubble_indicator" />
 
             <com.google.android.material.bottomnavigation.BottomNavigationView
@@ -141,6 +145,10 @@
                 android:background="@drawable/bottom_nav_bg"
                 app:itemActiveIndicatorStyle="@null"
                 app:labelVisibilityMode="labeled"
+                android:elevation="12dp"
+                android:outlineProvider="background"
+                app:itemIconTint="@color/bottom_nav_icon_color"
+                app:itemTextColor="@color/bottom_nav_text_color"
                 app:menu="@menu/bottom_menu" />
         </FrameLayout>
     </LinearLayout>
